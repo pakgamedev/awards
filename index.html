@@ -148,40 +148,31 @@
         // Data for Links
         const communityLinks = [
             {
-                id: 2,
-                title: "Submit Games",
-                subtitle: "Rules, FAQs and game submission",
-                icon: "fa-solid fa-gamepad",
-                color: "text-red-500",
-                url: "games",
-                bgImage: "https://images.unsplash.com/photo-1600861194942-f883de0dfe96?q=80&w=600&auto=format&fit=crop"
-            },
-            {
-                id: 3,
-                title: "Gamers Council",
-                subtitle: "Rules, FAQs, and application for the exclusive voting panel",
-                icon: "fa-solid fa-people-group",
-                color: "text-orange-500",
-                url: "gamers",
-                bgImage: "https://images.unsplash.com/photo-1581593439252-8b7702abc867?q=80&w=600&auto=format&fit=crop"
+                id: 1,
+                title: "2026 Longlist",
+                subtitle: "18 games under consideration",
+                icon: "fa-solid fa-list",
+                color: "text-green-400",
+                url: "list",
+                bgImage: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=600&auto=format&fit=crop"
             }
         ];
 
         const timelineDates = [
             { date: "01 DEC '25", event: "Submissions Open", status: "Done" },
-            { date: "01 JUL", event: "Categories & Jury Announced", status: "Current" },
-            { date: "30 NOV", event: "Submissions Closed & Longlist Announced", status: "Upcoming" },
+            { date: "01 JUL", event: "Categories & Jury Announced", status: "Done" },
+            { date: "30 NOV", event: "Submissions Closed & Longlist Announced", status: "Current" },
             { date: "14 DEC", event: "Nominations Announced", status: "Upcoming" },
             { date: "25 DEC", event: "Voting Closed", status: "Upcoming" },
         ];
         
         const faqs = [
-            { q: "How are the games selected?", a: "Anyone can contribute to the longlist of games by submitting them via the link above. Make sure to read and follow the rules there." },
+            { q: "How are the games selected?", a: "Submissions are now closed. The longlist of games under consideration is published on this site. Browse the 2026 Longlist link above." },
             { q: "How are the nominations selected?", a: "Nominations will be selected by a jury of select experts. They'll select their favorites in each category and their individual lists will be combined into the final nominations." },
             { q: "How are the winners selected?", a: "Winners will be voted on by the gamers council and the jury. Gamers council will contribute a 30% weight to the final decision while jury will contribute 70%." },
             { q: "Why are gamers' choices weighed less than jury?", a: "The jury will consist of a diverse group of experts from different fields like game dev, arts and music and will be considered a bigger authority on the matter." },
-            { q: "How do I join the gamers council?", a: "You can apply to be a part of the gamers council via the link above. Make sure to read and follow the rules there." },
-            { q: "How do I join the jury?", a: "If you have experience in the field or a professional reviewer, you can apply to be a part of the gamers council via the link above and mention your expertise and willingness to join the jury." },
+            { q: "How do I join the gamers council?", a: "Applications for the gamers council are now closed. Selected members will be contacted ahead of the voting window." },
+            { q: "How do I join the jury?", a: "Jury applications are closed for this cycle. Future calls will be announced on Discord and this page." },
             { q: "Are there any fees for participating in the awards?", a: "No, nomination and participation in the Pak Game Awards are completely free for all indie developers in Pakistan." },
             { q: "How many categories can a game be nominated for?", a: "There is no strict limit on nominations per game, but we may adjust them to prevent one or two games from dominating all awards." },
             { q: "Game Access", a: "Commercial games must provide codes or Steam Playtest access. Non-commercial games must provide a playable build on request. At minimum, a no-commentary full playthrough video is required, but this may disadvantage the game." },
@@ -234,8 +225,8 @@
                     {/* Top Navigation Bar */}
                     <nav className="relative z-10 flex items-center justify-between px-8 py-6 backdrop-blur-sm bg-black/20 border-b border-white/5">
                         <a href="/" className="flex items-center gap-4">
-                            <div className="w-10 h-10 bg-green-600 rounded flex items-center justify-center font-bold text-xl shadow-[0_0_15px_rgba(22,163,74,0.6)]">
-                                <img className="rounded" src="https://styles.redditmedia.com/t5_ckbq64/styles/communityIcon_ooei9a15xprd1.png"/>
+                            <div className="w-10 h-10 rounded-full overflow-hidden shadow-[0_0_15px_rgba(22,163,74,0.6)] shrink-0">
+                                <img className="w-full h-full object-cover" src="https://pakgamedev.com/files/community-animated-icon.png" alt="Community Icon" />
                             </div>
                             <div>
                                 <h1 className="text-2xl font-bold tracking-wider uppercase">Pak Game Dev</h1>
@@ -276,13 +267,13 @@
                                 {timelineDates.map((item, index) => (
                                     <div key={index} className="relative group p-4 border-l border-white/10 md:border-l-0 md:border-t hover:bg-white/5 transition-colors">
                                         {/* BAFTA Style Dot */}
-                                        <div className={`hidden md:block absolute -top-1.5 left-0 w-3 h-3 rounded-full border-2 border-black z-20 ${item.status === 'Past' ? 'bg-gray-500' : item.status === 'Current' ? 'bg-yellow-500 shadow-[0_0_10px_#eab308]' : 'bg-white/20'}`}></div>
+                                        <div className={`hidden md:block absolute -top-1.5 left-0 w-3 h-3 rounded-full border-2 border-black z-20 ${item.status === 'Past' || item.status === 'Done' ? 'bg-gray-500' : item.status === 'Current' ? 'bg-yellow-500 shadow-[0_0_10px_#eab308]' : 'bg-white/20'}`}></div>
                                         
                                         <div className="space-y-1">
                                             <span className={`text-2xl font-bold tracking-tighter ${item.status === 'Current' ? 'text-yellow-500' : 'text-white/40'}`}>
                                                 {item.date}
                                             </span>
-                                            <h4 className={`text-sm font-semibold uppercase tracking-widest leading-tight ${item.status === 'Past' ? 'text-white/30' : 'text-white'}`}>
+                                            <h4 className={`text-sm font-semibold uppercase tracking-widest leading-tight ${item.status === 'Past' || item.status === 'Done' ? 'text-white/30' : 'text-white'}`}>
                                                 {item.event}
                                             </h4>
                                             {item.status === 'Current' && (
@@ -354,19 +345,18 @@
                                 ))}
                             </div>
                         </section>
-                        {/* Quick Links Grid (Horizontal Scroll on Mobile) */}
+                        {/* Longlist CTA */}
                         <section>
                             <div className="flex items-end justify-between mb-4 px-1 mt-32">
-                                <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-orange-500 pl-3">Choose Your Champion</h3>
-                                <span className="text-xs text-gray-500 uppercase tracking-widest hidden md:block">Press Start to Join</span>
+                                <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-orange-500 pl-3">The Longlist</h3>
+                                <span className="text-xs text-gray-500 uppercase tracking-widest hidden md:block">Now Announced</span>
                             </div>
                             
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 gap-4 max-w-2xl">
                                 {communityLinks.map((link) => (
                                     <a 
                                         key={link.id}
                                         href={link.url}
-                                        target="_blank"
                                         className="group relative h-64 glass-panel rounded-xl overflow-hidden flex flex-col justify-end p-4 transition-all duration-300 no-underline"
                                     >
                                         {/* Background Image with Overlay */}

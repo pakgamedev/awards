@@ -1,27 +1,46 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>Suggest Pakistani Games</title>
-    <style type="text/css">
-        html {
-            margin: 0;
-            height: 100%;
-            overflow: hidden;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Submissions Closed | Pakistan Game Awards</title>
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(-45deg, #022c22, #0f172a, #1a2e05, #000000);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: white;
+            min-height: 100vh;
         }
-
-        iframe {
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            border: 0;
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
     </style>
 </head>
-
-<body> <iframe src="https://app.youform.com/forms/dpmf6jdo" loading="lazy" width="100%" height="100%" frameborder="0"
-        marginheight="0" marginwidth="0"></iframe> </body>
-
+<body class="flex items-center justify-center p-6">
+    <main class="max-w-lg w-full text-center space-y-6 border border-white/10 bg-white/5 backdrop-blur-md rounded-xl p-10">
+        <p class="text-xs tracking-[0.25em] uppercase text-green-400 font-semibold">Pakistan Game Awards 2026</p>
+        <h1 class="text-3xl md:text-4xl font-bold tracking-wide">Game Submissions Closed</h1>
+        <p class="text-gray-300 text-lg leading-relaxed">
+            The submission window is over. The longlist of games under consideration is live.
+        </p>
+        <a href="list"
+           class="inline-block mt-2 px-6 py-3 bg-green-600 hover:bg-green-500 transition font-bold tracking-wider uppercase rounded">
+            View the Longlist
+        </a>
+        <div>
+            <a href="./" class="text-sm text-gray-400 hover:text-white transition">Back to Awards</a>
+        </div>
+    </main>
+</body>
 </html>
