@@ -161,19 +161,20 @@
         const timelineDates = [
             { date: "01 DEC '25", event: "Submissions Open", status: "Done" },
             { date: "01 JUL", event: "Categories & Jury Announced", status: "Done" },
-            { date: "30 NOV", event: "Submissions Closed & Longlist Announced", status: "Current" },
-            { date: "14 DEC", event: "Nominations Announced", status: "Upcoming" },
-            { date: "25 DEC", event: "Voting Closed", status: "Upcoming" },
+            { date: "30 NOV", event: "Submissions Closed & Longlist Announced", status: "Done" },
+            { date: "6 DEC", event: "Nominations Announced & Voting Opens", status: "Current" },
+            { date: "19 DEC", event: "Voting Closes (23:59 PKT)", status: "Upcoming" },
         ];
         
         const faqs = [
-            { q: "How are the games selected?", a: "Submissions are now closed. The longlist of games under consideration is published on this site. Browse the 2026 Longlist link above." },
-            { q: "How are the nominations selected?", a: "Nominations will be selected by a jury of select experts. They'll select their favorites in each category and their individual lists will be combined into the final nominations." },
-            { q: "How are the winners selected?", a: "Winners will be voted on by the gamers council and the jury. Gamers council will contribute a 30% weight to the final decision while jury will contribute 70%." },
-            { q: "Why are gamers' choices weighed less than jury?", a: "The jury will consist of a diverse group of experts from different fields like game dev, arts and music and will be considered a bigger authority on the matter." },
-            { q: "How do I join the gamers council?", a: "Applications for the gamers council are now closed. Selected members will be contacted ahead of the voting window." },
+            { q: "How are the games selected?", a: "Submissions are closed. The longlist of games under consideration is published on this site. Browse the 2026 Longlist link above." },
+            { q: "How are the nominations selected?", a: "By the awards jury. Each juror's favorites are combined into the final nominee list." },
+            { q: "How are the winners selected?", a: "By public vote on the official ballot. One completed ballot per person. Voting opens with the nominations announce and closes 19 December 2026, 23:59 Pakistan Time. Results are sealed 20 December and revealed at the ceremony premiere 24 December ~20:00 PKT." },
+            { q: "Why public vote (not weighted jury)?", a: "The jury's authority is in the nominations. The public chooses among those nominees so the community crowns the winners." },
+            { q: "Can I pause while voting and come back during?", a: "Yes - open the ballot while signed in; finish before the deadline." },
+            { q: "What if a category ties?", a: "If a category ties, the organizers break the tie using jury preference." },
             { q: "How do I join the jury?", a: "Jury applications are closed for this cycle. Future calls will be announced on Discord and this page." },
-            { q: "Are there any fees for participating in the awards?", a: "No, nomination and participation in the Pak Game Awards are completely free for all indie developers in Pakistan." },
+            { q: "Are there any fees for participating in the awards?", a: "No, nomination and participation in the Pakistan Game Awards are completely free for all indie developers in Pakistan." },
             { q: "How many categories can a game be nominated for?", a: "There is no strict limit on nominations per game, but we may adjust them to prevent one or two games from dominating all awards." },
             { q: "Game Access", a: "Commercial games must provide codes or Steam Playtest access. Non-commercial games must provide a playable build on request. At minimum, a no-commentary full playthrough video is required, but this may disadvantage the game." },
             { q: "Ad supported or IAP games", a: "If Ad supported or games where essential content is locked behind paid DLC or IAP are too much hassle to review, they will be removed from the longlist." },
@@ -288,11 +289,14 @@
                         </section>
                         <section className="justify-center center mb-8">
                             <h2 className="text-center text-2xl md:text-4xl font-bold mb-2">
-                                27 DECEMBER
+                                24 DECEMBER
                             </h2>
                             <h2 className="text-center text-xl md:text-2xl font-bold mb-2">
                                 The Awards Ceremony
                             </h2>
+                            <p className="text-center text-gray-400 text-sm md:text-base tracking-wider uppercase">
+                                YouTube Premiere · ~20:00 PKT · Doors 19:55
+                            </p>
                         </section>
 
                         {/* Jury section */}
