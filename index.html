@@ -120,8 +120,9 @@
 
         // --- Launch config (fill YouTube ID from Studio share link) ---
         const REVEAL_YOUTUBE_ID = "0TbuS-M-s_0";
+        const REVEAL_WATCH_URL = `https://www.youtube.com/watch?v=${REVEAL_YOUTUBE_ID}`;
         const VOTE_URL = "vote"; // embeds https://app.youform.com/forms/n0jtkps9
-        // Premiere: 9 Dec 2026, 21:00 Pakistan Time (UTC+5)
+        // Reveal Premiere: 9 Dec 2026, 21:00 Pakistan Time (UTC+5)
         const PREMIERE_AT_MS = Date.parse("2026-12-09T21:00:00+05:00");
         const REVEAL_DURATION_SEC = 247; // awards.mp4 length
         const VOTE_BUFFER_SEC = 20; // small cushion after end
@@ -173,7 +174,7 @@
         const faqs = [
             { q: "How are the games selected?", a: "Submissions are closed. The longlist of games under consideration is published on this site. Browse the 2026 Longlist link above." },
             { q: "How are the nominations selected?", a: "By the awards jury. Each juror's favorites are combined into the final nominee list." },
-            { q: "How are the winners selected?", a: "By public vote on the official ballot. One completed ballot per person. The nominee reveal YouTube Premiere is 9 December 2026 at 21:00 PKT; voting opens on this page when that broadcast ends. Voting closes 19 December 2026, 23:59 Pakistan Time. Results are sealed 20 December and revealed at the ceremony premiere 24 December ~20:00 PKT." },
+            { q: "How are the winners selected?", a: "By public vote on the official ballot. One completed ballot per person. The nominee reveal YouTube Premiere is 9 December 2026 at 21:00 PKT; voting opens on this page when that broadcast ends. Voting closes 19 December 2026, 23:59 Pakistan Time. Results are sealed 20 December and revealed at the ceremony premiere 24 December 21:00 PKT." },
             { q: "Why public vote (not weighted jury)?", a: "The jury's authority is in the nominations. The public chooses among those nominees so the community crowns the winners." },
             { q: "Can I pause while voting and come back during?", a: "Yes — leave to check games, then return and finish your ballot before the deadline." },
             { q: "What if a category ties?", a: "If a category ties, the organizers break the tie using jury preference." },
@@ -285,23 +286,34 @@
                             </div>
 
                             <div className="glass-panel rounded-xl overflow-hidden border border-white/10">
-                                {REVEAL_YOUTUBE_ID ? (
-                                    <div className="relative w-full" style={{ paddingTop: "56.25%" }}>
-                                        <iframe
-                                            className="absolute inset-0 w-full h-full"
-                                            src={`https://www.youtube.com/embed/${REVEAL_YOUTUBE_ID}?rel=0`}
-                                            title="Pakistan Game Awards 2026 Nominee Reveal"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                            allowFullScreen
-                                        />
-                                    </div>
-                                ) : (
-                                    <div className="p-10 text-center text-amber-200/90 bg-black/40">
-                                        <p className="text-lg font-semibold mb-2">YouTube embed pending</p>
-                                        <p className="text-sm text-gray-400">Set <code className="text-amber-400">REVEAL_YOUTUBE_ID</code> in index.html to the Premiere video ID.</p>
-                                    </div>
-                                )}
+                                <div className="relative w-full" style={{ paddingTop: "56.25%" }}>
+                                    <iframe
+                                        className="absolute inset-0 w-full h-full"
+                                        src={`https://www.youtube.com/embed/${REVEAL_YOUTUBE_ID}?rel=0`}
+                                        title="Pakistan Game Awards 2026 Nominee Reveal"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        allowFullScreen
+                                    />
+                                </div>
                             </div>
+
+                            {/* YouTube embeds usually hide Premiere "Notify me"; send people to the watch page where it works. */}
+                            {!premiereStarted && (
+                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-1">
+                                    <p className="text-sm text-gray-400">
+                                        Want a reminder? YouTube’s Notify button works on the watch page (sign in required).
+                                    </p>
+                                    <a
+                                        href={REVEAL_WATCH_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-red-500/40 bg-red-600/20 text-white font-bold uppercase tracking-widest hover:bg-red-600/40 transition no-underline shrink-0"
+                                    >
+                                        <i className="fa-brands fa-youtube text-red-500"></i>
+                                        Notify me on YouTube
+                                    </a>
+                                </div>
+                            )}
 
                             <div className="glass-panel rounded-xl p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                                 <div>
@@ -380,7 +392,7 @@
                                 The Awards Ceremony
                             </h2>
                             <p className="text-center text-gray-400 text-sm md:text-base tracking-wider uppercase">
-                                YouTube Premiere · ~20:00 PKT · Doors 19:55
+                                YouTube Premiere · 21:00 PKT · Doors 20:55
                             </p>
                         </section>
 
