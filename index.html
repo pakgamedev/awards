@@ -272,19 +272,11 @@
     <script type="text/babel">
         const { useState, useEffect } = React;
 
-        const REVEAL_YOUTUBE_ID = "0TbuS-M-s_0";
-        const REVEAL_WATCH_URL = `https://www.youtube.com/watch?v=${REVEAL_YOUTUBE_ID}`;
         const CEREMONY_YOUTUBE_ID = "S1xLVqU0His";
         const CEREMONY_WATCH_URL = CEREMONY_YOUTUBE_ID
             ? `https://www.youtube.com/watch?v=${CEREMONY_YOUTUBE_ID}`
             : "";
-        const VOTE_URL = "vote";
         const RESULTS_URL = "results2026";
-        const PREMIERE_AT_MS = Date.parse("2026-12-09T21:00:00+05:00");
-        const REVEAL_DURATION_SEC = 247;
-        const VOTE_BUFFER_SEC = 20;
-        const VOTE_OPENS_AT_MS = PREMIERE_AT_MS + (REVEAL_DURATION_SEC + VOTE_BUFFER_SEC) * 1000;
-        const VOTE_CLOSES_AT_MS = Date.parse("2026-12-19T23:59:00+05:00");
         const CEREMONY_AT_MS = Date.parse("2026-12-24T21:00:00+05:00");
         // Post-ceremony page: ~21:15 PKT on 24 Dec
         const RESULTS_SHOW_AT_MS = Date.parse("2026-12-24T21:15:00+05:00");
@@ -420,9 +412,6 @@
             const forceResults = params && params.get("results") === "1";
             const nowMs = currentTime.getTime();
             const showResults = forceResults || nowMs >= RESULTS_SHOW_AT_MS;
-            const voteOpen = nowMs >= VOTE_OPENS_AT_MS && nowMs < VOTE_CLOSES_AT_MS;
-            const voteClosed = nowMs >= VOTE_CLOSES_AT_MS;
-            const premiereStarted = nowMs >= PREMIERE_AT_MS;
 
             const getOrCreateAvatarSeed = () => {
                 const storageKey = 'pakgamedev_avatarSeed';
@@ -450,16 +439,6 @@
             }, []);
 
             const formatTime = (date) => date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-            const pktLabel = (ms) =>
-                new Date(ms).toLocaleString("en-PK", {
-                    timeZone: "Asia/Karachi",
-                    weekday: "short",
-                    day: "numeric",
-                    month: "short",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                }) + " PKT";
 
             const videoId = CEREMONY_YOUTUBE_ID;
             const videoTitle = "Pakistan Game Awards 2026 Ceremony";
@@ -539,51 +518,6 @@
                                     )}
                                 </div>
                             </div>
-
-                            {!showResults && (
-                                <div className="glass-panel rounded-xl p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                                    <div>
-                                        <p className="text-xs uppercase tracking-widest text-gray-500 mb-1">Public vote</p>
-                                        {voteClosed ? (
-                                            <>
-                                                <h4 className="text-2xl font-bold text-white mb-1">Voting is closed</h4>
-                                                <p className="text-gray-400 text-sm">Ballots closed 19 Dec 23:59 PKT · winners sealed 20 Dec · ceremony 24 Dec 21:00 PKT</p>
-                                            </>
-                                        ) : voteOpen ? (
-                                            <>
-                                                <h4 className="text-2xl font-bold text-white mb-1">Voting is open</h4>
-                                                <p className="text-gray-400 text-sm">Nominated by jury · one ballot per person · closes 19 Dec 23:59 PKT</p>
-                                            </>
-                                        ) : premiereStarted ? (
-                                            <>
-                                                <h4 className="text-2xl font-bold text-white mb-1">Broadcast in progress</h4>
-                                                <p className="text-gray-400 text-sm">Vote button appears when the reveal premiere ends ({pktLabel(VOTE_OPENS_AT_MS)}).</p>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <h4 className="text-2xl font-bold text-white mb-1">Vote unlocks after the premiere</h4>
-                                                <p className="text-gray-400 text-sm">Watch the reveal at {pktLabel(PREMIERE_AT_MS)}. Ballot opens when it finishes.</p>
-                                            </>
-                                        )}
-                                    </div>
-                                    {voteOpen ? (
-                                        <a
-                                            href={VOTE_URL}
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-[#C0A050] text-black font-bold uppercase tracking-widest hover:bg-[#d4b56a] transition shadow-[0_0_24px_rgba(192,160,80,0.35)] no-underline"
-                                        >
-                                            Cast your ballot <i className="fa-solid fa-arrow-right"></i>
-                                        </a>
-                                    ) : (
-                                        <button
-                                            type="button"
-                                            disabled
-                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-white/10 text-white/40 font-bold uppercase tracking-widest cursor-not-allowed border border-white/10"
-                                        >
-                                            {voteClosed ? "Voting closed" : "Vote opens after reveal"}
-                                        </button>
-                                    )}
-                                </div>
-                            )}
                         </section>
 
                         {showResults && (
