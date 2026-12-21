@@ -15,22 +15,13 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Pak Game Dev" />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- React & ReactDOM -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    
-    <!-- Babel for JSX -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Rajdhani for that "Sci-Fi/Gamer" look -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -41,26 +32,17 @@
             overflow-x: hidden;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #22c55e; 
-            border-radius: 4px;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 4px; }
 
-        /* Glassmorphism Utilities */
         .glass-panel {
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        
+
         .glass-panel:hover {
             background: rgba(255, 255, 255, 0.08);
             border-color: rgba(34, 197, 94, 0.5);
@@ -68,7 +50,13 @@
             transform: scale(1.02);
         }
 
-        /* Animated Background Gradient */
+        .glass-panel-static:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
         .bg-animated {
             background: linear-gradient(-45deg, #022c22, #0f172a, #1a2e05, #000000);
             background-size: 400% 400%;
@@ -87,7 +75,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Scanline effect */
         .scanlines {
             position: fixed;
             top: 0;
@@ -107,8 +94,175 @@
             opacity: 0.3;
         }
 
-        .text-glow {
-            text-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+        .winner-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: #12151c;
+            color: inherit;
+        }
+
+        .winner-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: saturate(0.9);
+            transform: scale(1.04);
+            opacity: 1;
+        }
+
+        .winner-card-bg.is-dim {
+            filter: saturate(0.9) blur(16px);
+            transform: scale(1.12);
+            opacity: 1;
+        }
+
+        .winner-card-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(8,10,16,0.88) 0%, rgba(8,10,16,0.62) 48%, rgba(8,10,16,0.28) 100%);
+        }
+
+        .winner-card-body {
+            position: relative;
+            z-index: 1;
+            padding: 22px 24px 18px;
+        }
+
+        .winner-top {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .winner-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .winner-art {
+            position: relative;
+            display: block;
+            border-radius: 6px;
+            overflow: hidden;
+            min-height: 148px;
+            background: #000;
+            text-decoration: none;
+        }
+
+        .winner-art img {
+            width: 100%;
+            height: 100%;
+            min-height: 148px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .winner-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f2f2f2;
+            color: #111;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        .nominees-toggle {
+            margin-top: 14px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(0,0,0,0.35);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+        }
+
+        .nominees-toggle:hover { background: rgba(255,255,255,0.1); }
+
+        .nominees-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s ease;
+        }
+
+        .nominees-wrap.is-open {
+            grid-template-rows: 1fr;
+        }
+
+        .nominees-wrap > .nominees-block {
+            overflow: hidden;
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 1px solid transparent;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 0.28s ease, transform 0.38s ease, margin 0.38s ease, padding 0.38s ease, border-color 0.38s ease;
+        }
+
+        .nominees-wrap.is-open > .nominees-block {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top-color: rgba(255,255,255,0.12);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nominees-label {
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 10px;
+        }
+
+        .nominees-row {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .nominee-capsule {
+            position: relative;
+            flex: 0 0 148px;
+            height: 70px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            text-decoration: none;
+        }
+
+        .nominee-capsule img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .nominee-capsule.is-winner {
+            border-color: rgba(255,255,255,0.7);
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.35);
+        }
+
+        .nominee-capsule:not(.is-winner) img {
+            filter: grayscale(0.35) brightness(0.72);
+        }
+
+        @media (max-width: 768px) {
+            .winner-top { grid-template-columns: 1fr; }
+            .winner-art, .winner-art img { min-height: 160px; }
         }
     </style>
 </head>
@@ -118,17 +272,22 @@
     <script type="text/babel">
         const { useState, useEffect } = React;
 
-        // --- Launch config (fill YouTube ID from Studio share link) ---
         const REVEAL_YOUTUBE_ID = "0TbuS-M-s_0";
         const REVEAL_WATCH_URL = `https://www.youtube.com/watch?v=${REVEAL_YOUTUBE_ID}`;
-        const VOTE_URL = "vote"; // closed: vote.html shows a closed notice
-        // Reveal Premiere: 9 Dec 2026, 21:00 Pakistan Time (UTC+5)
+        const CEREMONY_YOUTUBE_ID = "S1xLVqU0His";
+        const CEREMONY_WATCH_URL = CEREMONY_YOUTUBE_ID
+            ? `https://www.youtube.com/watch?v=${CEREMONY_YOUTUBE_ID}`
+            : "";
+        const VOTE_URL = "vote";
+        const RESULTS_URL = "results2026";
         const PREMIERE_AT_MS = Date.parse("2026-12-09T21:00:00+05:00");
-        const REVEAL_DURATION_SEC = 247; // awards.mp4 length
-        const VOTE_BUFFER_SEC = 20; // small cushion after end
+        const REVEAL_DURATION_SEC = 247;
+        const VOTE_BUFFER_SEC = 20;
         const VOTE_OPENS_AT_MS = PREMIERE_AT_MS + (REVEAL_DURATION_SEC + VOTE_BUFFER_SEC) * 1000;
-        // Voting closed 19 Dec 2026, 23:59 Pakistan Time
         const VOTE_CLOSES_AT_MS = Date.parse("2026-12-19T23:59:00+05:00");
+        const CEREMONY_AT_MS = Date.parse("2026-12-24T21:00:00+05:00");
+        // Post-ceremony page: ~21:15 PKT on 24 Dec
+        const RESULTS_SHOW_AT_MS = Date.parse("2026-12-24T21:15:00+05:00");
 
         const jury = [
             { id: 1, title: "Salaar Kohari", desc: "Indie and AAA developer", pic: "files/salaar.webp" },
@@ -139,7 +298,46 @@
             { id: 6, title: "Aneeza Ashraf", desc: "3D Artist, Creative, Gamer", pic: "files/aneeza.jpeg" },
         ];
 
-        // Categories
+        const games = {
+            "Bladefall": { studio: "Midnight Ghoul Games", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3066110/365ced68b4c2cb56355c3b66522450f7ecdcb761/header.jpg?t=1781382235", bg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3066110/b46a06734558e9588362c17415636892d6b298e4/library_hero_blur.jpg", store: "https://store.steampowered.com/app/3066110/" },
+            "Pestilence": { studio: "Kooky Studios", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3525940/33848f531009a136fd5a7938c87b27c44c4fff5b/header.jpg?t=1792085432", store: "https://store.steampowered.com/app/3525940/" },
+            "Red Glare The Reckoning": { studio: "BT Studios", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4935230/8a0a9ce00acc722ecee399ad1ee22fc8aa159ef6/header.jpg?t=1793833373", store: "https://store.steampowered.com/app/4935230/" },
+            "The Last Delivery Man On Earth": { studio: "Rebind", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3736240/4176ac0537e06fe146942bb6bf0a7d8eba252c80/header.jpg?t=1795032564", store: "https://store.steampowered.com/app/3736240/" },
+            "This Game is Simple": { studio: "TalkingMicrowaveGames", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4330090/af1249955333e9f3b7448f9fc5b4f5851dea6d9a/header.jpg?t=1782670617", store: "https://store.steampowered.com/app/4330090/" },
+            "From Devil's Womb": { studio: "ZeroZeroThirteen", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4282810/fab787a60feadef9e4b1188519652359ed0ad95b/header.jpg?t=1787310491", bg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4282810/5a4d1474f56539bb89a1854f1077f8dd84a91c62/library_hero_blur.jpg", store: "https://store.steampowered.com/app/4282810/" },
+            "Dear Mushtaq": { studio: "Liadehair", art: "https://img.itch.zone/aW1nLzMxNzcwMDE0LnBuZw==/original/Dqemtk.png", store: "https://liadehair.itch.io/dearmushtaq" },
+            "Hemobloom": { studio: "TheMa dArtist", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2435000/b8e87c155359f1bfcef932275f626c577f960b84/header.jpg?t=1792683410", bg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2435000/97fe48f681b155fb735d3b3d8408c0b1ffc69b25/library_hero_blur.jpg", store: "https://store.steampowered.com/app/2435000/" },
+            "Hollowforge": { studio: "Imaad Ahmad", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3281810/header.jpg?t=1793568294", store: "https://store.steampowered.com/app/3281810/" },
+            "Her Revenge": { studio: "sibghatGAMES, Sajjad Chandio", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4952170/ea0b24e6e8e1228eabd7278a836406167574a15c/header.jpg?t=1793134970", bg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4952170/afa205cc22b92e6ee3f3d938d47fd4b1d45d7f5e/library_hero_blur.jpg", store: "https://store.steampowered.com/app/4952170/" },
+            "CoreBreaker: Desktop Swarm": { studio: "Furistic", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4600920/86615571f7b5596ec15f3dbbfd81bdb8cd10d9c3/header.jpg?t=1789733468", store: "https://store.steampowered.com/app/4600920/" },
+            "Retro Dodge Rumble": { studio: "Mo Shayan", art: "https://img.itch.zone/aW1nLzI3MjkzOTE2LnBuZw==/original/MsrRFQ.png", store: "https://mo-shayan.itch.io/retro-dodge-rumble" },
+            "Too Many Balls": { studio: "HeartBerry Studio", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4627590/40dbc571cad79af523cc4823e4e7bf21fc2ed8b7/header.jpg?t=1790099477", store: "https://store.steampowered.com/app/4627590/" },
+            "One Face at a Time": { studio: "G2Play Studios", art: "https://img.itch.zone/aW1nLzI1MzEyODE5LnBuZw==/original/Xslm6J.png", store: "https://g2playstudios.itch.io/one-face-at-a-time" },
+            "Dust & Stars": { studio: "nyx0131", art: "https://img.itch.zone/aW1nLzI5NjYyNDYzLnBuZw==/original/%2Bxufou.png", store: "https://nyx0131.itch.io/dustandstars" },
+            "Abyss Occult": { studio: "Krevon Studios", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333410/4058bdafdf2188aceccc076d7c24b7a28dcb6b0e/header.jpg?t=1790185282", bg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333410/3907a5dbf221ccedb66e6a95b1b62c3f0eb2ca52/library_hero_blur.jpg", store: "https://store.steampowered.com/app/3333410/" },
+            "Ramen Haven": { studio: "Lambda GameWorks", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5101750/ee18d4b9833461b90237e3b5862f43b651f9a041/header.jpg?t=1794918618", store: "https://store.steampowered.com/app/5101750/" },
+            "Bolt Action": { studio: "Frag Games", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3856030/945c211a72a5b5ba5ae5de81e6ba959fd5d37800/header.jpg?t=1792574327", store: "https://store.steampowered.com/app/3856030/" },
+            "Ashfield Hollow": { studio: "BitQuest Studio", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3815560/e969512c023742b690c3ecf9f90ea8e169e71864/header.jpg?t=1794878687", store: "https://store.steampowered.com/app/3815560/" },
+            "Did You See That?": { studio: "Ashen Studios, IURAS Studios", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4830110/b1c8ca340456fe16c702f3ea6d0b338064149965/header.jpg?t=1796147548", store: "https://store.steampowered.com/app/4830110/" },
+            "Heirs of the Moon": { studio: "Redwater Games", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4698410/cbefe3c0d54b5b7e3cc44cf5ec1e61cc9fbdae69/header.jpg?t=1794381664", store: "https://store.steampowered.com/app/4698410/" },
+            "No Wings Required": { studio: "Zuko Studios", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3876490/78e9214fd3c7d18708fe176daa49f6e03af8814c/header.jpg?t=1795217119", store: "https://store.steampowered.com/app/3876490/" },
+            "SAFA": { studio: "A Happy Lotus", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3476640/09619bf7002c8b0e1b6a89579613f007d83e4cb2/header.jpg?t=1764952321", store: "https://store.steampowered.com/app/3476640/" },
+            "Threads of New York 9/11": { studio: "Indus Arc Interactive", art: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3550370/ac854f0042e8d5082c71662e715d33a13cfcc7ae/header.jpg?t=1791240736", store: "https://store.steampowered.com/app/3550370/" },
+        };
+
+        const winners = [
+            { award: "Outstanding Visuals", blurb: "Voted the most outstanding visuals. Players picked the art direction, look, and polish that stayed with them from the first screenshot through the last boss.", game: "Bladefall", nominees: ["Bladefall", "Pestilence", "Red Glare The Reckoning", "The Last Delivery Man On Earth"] },
+            { award: "Outstanding Story", blurb: "Voted the most outstanding story. The writing, characters, and turns that people kept talking about after they put the game down.", game: "From Devil's Womb", nominees: ["This Game is Simple", "From Devil's Womb", "Dear Mushtaq", "Hemobloom"] },
+            { award: "Outstanding Original Music", blurb: "Voted the most outstanding original music. A score that carried the dread, the tension, and the quiet unease of this moody horror game.", game: "Hemobloom", nominees: ["Hollowforge", "Hemobloom"] },
+            { award: "Outstanding Gameplay", blurb: "Voted the most outstanding gameplay. How it plays, how it feels, and how the systems hold together once the controller is in hand.", game: "Her Revenge", nominees: ["Hollowforge", "This Game is Simple", "Her Revenge", "CoreBreaker: Desktop Swarm"] },
+            { award: "Best Prototype Game", blurb: "Voted the best prototype. An unfinished game that already shows a clear idea, a strong loop, and plenty of room to grow.", game: "Retro Dodge Rumble", nominees: ["One Face at a Time", "Dust & Stars", "Retro Dodge Rumble"] },
+            { award: "Outstanding Technical Excellence", blurb: "Voted the most outstanding technical craft. Performance, stability, and engineering that made the game feel solid to play.", game: "From Devil's Womb", nominees: ["The Last Delivery Man On Earth", "Too Many Balls", "This Game is Simple", "From Devil's Womb"] },
+            { award: "Outstanding Audio", blurb: "Voted the most outstanding audio. Sound design and mix that made every throw, dodge, and hit land in this two-player ball dodge game.", game: "Retro Dodge Rumble", nominees: ["Retro Dodge Rumble", "Hemobloom", "From Devil's Womb"] },
+            { award: "Most Ambitious Game", blurb: "Voted the most ambitious game. The project that reached furthest in ideas and what it tried to become.", game: "Her Revenge", nominees: ["Her Revenge", "Bladefall", "Hemobloom", "CoreBreaker: Desktop Swarm"] },
+            { award: "Most Anticipated Game", blurb: "Voted the most anticipated upcoming game. The title the community most wants to play when it ships.", game: "Abyss Occult", nominees: ["Abyss Occult", "Ramen Haven", "Bolt Action", "Ashfield Hollow", "Did You See That?", "Heirs of the Moon", "No Wings Required", "SAFA", "Threads of New York 9/11"] },
+            { award: "Cultural Spotlight", blurb: "A jury spotlight for local culture. Dear Mushtaq was chosen for telling a story about the lives of real Pakistanis, albeit with fictional characters.", game: "Dear Mushtaq", nominees: ["Dear Mushtaq"], badge: "SPOTLIGHT" },
+        ];
+
         const categories = [
             { id: 1, title: "Outstanding Visuals", icon: "fa-solid fa-palette" },
             { id: 2, title: "Outstanding Story", icon: "fa-solid fa-book-open" },
@@ -152,7 +350,6 @@
             { id: 9, title: "Most Ambitious & Innovative", icon: "fa-solid fa-rocket" },
         ];
 
-        // Data for Links
         const communityLinks = [
             {
                 id: 1,
@@ -172,9 +369,18 @@
             { date: "9 DEC", event: "Nominee Reveal Premiere · 21:00 PKT", status: "Done" },
             { date: "19 DEC", event: "Voting Closed (23:59 PKT)", status: "Done" },
             { date: "20 DEC", event: "Winners Sealed", status: "Current" },
-            { date: "24 DEC", event: "Ceremony Premiere · 21:00 PKT", status: "Upcoming" },
         ];
-        
+
+        const simpleTimeline = [
+            "1 Dec 2025: Submissions open",
+            "1 Jul 2026: Categories and jury announced",
+            "30 Nov 2026: Submissions closed, longlist announced",
+            "9 Dec 2026: Nominee reveal premiere, 21:00 PKT",
+            "19 Dec 2026: Voting closed, 23:59 PKT",
+            "20 Dec 2026: Winners sealed",
+            "24 Dec 2026: Ceremony premiere, 21:00 PKT",
+        ];
+
         const faqs = [
             { q: "How are the games selected?", a: "Submissions are closed. The longlist of games under consideration is published on this site. Browse the 2026 Longlist link above." },
             { q: "How are the nominations selected?", a: "By the awards jury. Each juror's favorites are combined into the final nominee list." },
@@ -191,47 +397,59 @@
             { q: "This leaves me with more questions than answers!", a: ["Join our discord server and post your questions in #game-awards channel: ", <a key="discord" target="_blank" href='https://discord.gg/aRZjDxRCg4'>https://discord.gg/aRZjDxRCg4</a>] },
         ];
 
+        const resultsFaqs = [
+            { q: "How are the games selected?", a: ["Submissions are closed. Browse the ", <a key="list" href="list" className="text-white underline">2026 Longlist</a>, "."] },
+            { q: "How are the nominations selected?", a: "By the awards jury. Each juror's favorites are combined into the final nominee list." },
+            { q: "How are the winners selected?", a: "By public vote on the official ballot. One completed ballot per person. Voting closed 19 December 2026, 23:59 Pakistan Time. Results were sealed 20 December and revealed at the ceremony premiere 24 December 21:00 PKT." },
+            { q: "Why public vote (not weighted jury)?", a: "The jury's authority is in the nominations. The public chooses among those nominees so the community crowns the winners." },
+            { q: "Can I still vote?", a: "No. Public voting closed on 19 December 2026 at 23:59 Pakistan Time." },
+            { q: "What if a category ties?", a: "If a category ties, the organizers break the tie using jury preference." },
+            { q: "How do I join the jury?", a: "Jury applications are closed for this cycle. Future calls will be announced on Discord and this page." },
+            { q: "Are there any fees for participating in the awards?", a: "No, nomination and participation in the Pakistan Game Awards are completely free for all indie developers in Pakistan." },
+            { q: "How many categories can a game be nominated for?", a: "There is no strict limit on nominations per game, but we may adjust them to prevent one or two games from dominating all awards." },
+            { q: "Game Access", a: "Commercial games must provide codes or Steam Playtest access. Non-commercial games must provide a playable build on request. At minimum, a no-commentary full playthrough video is required, but this may disadvantage the game." },
+            { q: "Ad supported or IAP games", a: "If Ad supported or games where essential content is locked behind paid DLC or IAP are too much hassle to review, they will be removed from the longlist." },
+            { q: "This leaves me with more questions than answers!", a: ["Join our discord server and post your questions in #game-awards channel: ", <a key="discord" target="_blank" href='https://discord.gg/aRZjDxRCg4'>https://discord.gg/aRZjDxRCg4</a>] },
+        ];
+
         const App = () => {
             const [currentTime, setCurrentTime] = useState(new Date());
+            const [faqOpen, setFaqOpen] = useState(false);
+            const [openNominees, setOpenNominees] = useState({});
+            const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+            const forceResults = params && params.get("results") === "1";
             const nowMs = currentTime.getTime();
+            const showResults = forceResults || nowMs >= RESULTS_SHOW_AT_MS;
             const voteOpen = nowMs >= VOTE_OPENS_AT_MS && nowMs < VOTE_CLOSES_AT_MS;
             const voteClosed = nowMs >= VOTE_CLOSES_AT_MS;
             const premiereStarted = nowMs >= PREMIERE_AT_MS;
 
-            // Function to safely check localStorage for a seed, or create a new one.
             const getOrCreateAvatarSeed = () => {
                 const storageKey = 'pakgamedev_avatarSeed';
-                
-                // Use a try/catch block for safer localStorage access
                 try {
                     let seed = localStorage.getItem(storageKey);
                     if (!seed) {
-                        // If no seed exists, generate a new one
                         seed = Math.random().toString(36).substring(2);
                         localStorage.setItem(storageKey, seed);
                     }
                     return seed;
                 } catch (error) {
-                    // Fallback if localStorage is unavailable or throws an error
                     console.error("Could not access localStorage. Using temporary random seed.", error);
                     return Math.random().toString(36).substring(2);
                 }
             };
-            
-            // Initialize the state by calling the function
+
             const [avatarSeed] = useState(getOrCreateAvatarSeed);
 
-            // Clock: 1m after voting has closed
             useEffect(() => {
                 const tick = () => setCurrentTime(new Date());
                 tick();
-                const timer = setInterval(tick, 60000);
+                const nearSwitch = Math.abs(Date.now() - RESULTS_SHOW_AT_MS) < 30 * 60 * 1000;
+                const timer = setInterval(tick, nearSwitch ? 1000 : 60000);
                 return () => clearInterval(timer);
             }, []);
 
-            const formatTime = (date) => {
-                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            };
+            const formatTime = (date) => date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
             const pktLabel = (ms) =>
                 new Date(ms).toLocaleString("en-PK", {
@@ -243,12 +461,14 @@
                     minute: "2-digit",
                 }) + " PKT";
 
+            const videoId = CEREMONY_YOUTUBE_ID;
+            const videoTitle = "Pakistan Game Awards 2026 Ceremony";
+
             return (
                 <div className="relative min-h-screen text-white selection:bg-green-500 selection:text-black">
                     <div className="bg-animated"></div>
                     <div className="scanlines"></div>
-                    
-                    {/* Top Navigation Bar */}
+
                     <nav className="relative z-10 flex items-center justify-between px-8 py-6 backdrop-blur-sm bg-black/20 border-b border-white/5">
                         <a href="/" className="flex items-center gap-4">
                             <div className="w-10 h-10 rounded-full overflow-hidden shadow-[0_0_15px_rgba(22,163,74,0.6)] shrink-0">
@@ -269,39 +489,46 @@
                         </div>
                     </nav>
 
-                    {/* Main Content Dashboard */}
                     <main className="relative z-10 p-4 md:p-10 max-w-7xl mx-auto space-y-12">
-                        
-                        {/* Hero / Welcome */}
                         <section className="mb-8">
                             <h2 className="text-4xl md:text-6xl font-bold mb-2">
                                 🇵🇰 GAME AWARDS <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-green-600">2026</span>
                             </h2>
                             <p className="text-gray-400 text-lg max-w-2xl">
-                                Help us make the best possible game awards by making more games :)
+                                Help us make the best possible game awards by making more games :) Pakistan Game Awards celebrates the craft, stories, and ambition of games made here, nominated by the jury and chosen by the community.
                             </p>
                         </section>
 
-                        {/* Nominee reveal Premiere + gated vote CTA */}
                         <section className="space-y-6">
                             <div className="flex items-center justify-between mb-2 px-1">
-                                <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-amber-500 pl-3">Nominee Reveal</h3>
-                                <span className="text-xs text-amber-400 font-bold uppercase tracking-widest">9 Dec · 21:00 PKT</span>
+                                <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-amber-500 pl-3">
+                                    Ceremony
+                                </h3>
+                                <span className="text-xs text-amber-400 font-bold uppercase tracking-widest">
+                                    24 Dec · 21:00 PKT
+                                </span>
                             </div>
 
-                            <div className="glass-panel rounded-xl overflow-hidden border border-white/10">
+                            <div className="glass-panel glass-panel-static rounded-xl overflow-hidden border border-white/10">
                                 <div className="relative w-full" style={{ paddingTop: "56.25%" }}>
-                                    <iframe
-                                        className="absolute inset-0 w-full h-full"
-                                        src={`https://www.youtube.com/embed/${REVEAL_YOUTUBE_ID}?rel=0`}
-                                        title="Pakistan Game Awards 2026 Nominee Reveal"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                        allowFullScreen
-                                    />
-                                    {/* Watch-page link for Premiere notify; hide from T−5m */}
-                                    {currentTime.getTime() < PREMIERE_AT_MS - 5 * 60 * 1000 && (
+                                    {videoId ? (
+                                        <iframe
+                                            className="absolute inset-0 w-full h-full"
+                                            src={`https://www.youtube.com/embed/${videoId}?rel=0`}
+                                            title={videoTitle}
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            allowFullScreen
+                                        />
+                                    ) : (
+                                        <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 px-6 text-center">
+                                            <img src="files/preview.png" alt="" className="absolute inset-0 w-full h-full object-cover opacity-40" />
+                                            <p className="relative z-10 text-xl font-bold">Ceremony premiere</p>
+                                            <p className="relative z-10 text-sm text-gray-300 mt-2">24 Dec · 21:00 PKT</p>
+                                        </div>
+                                    )}
+                                    {CEREMONY_WATCH_URL && currentTime.getTime() < CEREMONY_AT_MS - 5 * 60 * 1000 && (
                                         <a
-                                            href={REVEAL_WATCH_URL}
+                                            href={CEREMONY_WATCH_URL}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-2 px-3 py-2 rounded-md bg-black/80 border border-white/20 text-white text-sm font-bold tracking-wide hover:bg-black no-underline"
@@ -313,205 +540,294 @@
                                 </div>
                             </div>
 
-                            <div className="glass-panel rounded-xl p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                                <div>
-                                    <p className="text-xs uppercase tracking-widest text-gray-500 mb-1">Public vote</p>
-                                    {voteClosed ? (
-                                        <>
-                                            <h4 className="text-2xl font-bold text-white mb-1">Voting is closed</h4>
-                                            <p className="text-gray-400 text-sm">Ballots closed 19 Dec 23:59 PKT · winners sealed 20 Dec · ceremony 24 Dec 21:00 PKT</p>
-                                        </>
-                                    ) : voteOpen ? (
-                                        <>
-                                            <h4 className="text-2xl font-bold text-white mb-1">Voting is open</h4>
-                                            <p className="text-gray-400 text-sm">Nominated by jury · one ballot per person · closes 19 Dec 23:59 PKT</p>
-                                        </>
-                                    ) : premiereStarted ? (
-                                        <>
-                                            <h4 className="text-2xl font-bold text-white mb-1">Broadcast in progress</h4>
-                                            <p className="text-gray-400 text-sm">Vote button appears when the reveal premiere ends ({pktLabel(VOTE_OPENS_AT_MS)}).</p>
-                                        </>
+                            {!showResults && (
+                                <div className="glass-panel rounded-xl p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                                    <div>
+                                        <p className="text-xs uppercase tracking-widest text-gray-500 mb-1">Public vote</p>
+                                        {voteClosed ? (
+                                            <>
+                                                <h4 className="text-2xl font-bold text-white mb-1">Voting is closed</h4>
+                                                <p className="text-gray-400 text-sm">Ballots closed 19 Dec 23:59 PKT · winners sealed 20 Dec · ceremony 24 Dec 21:00 PKT</p>
+                                            </>
+                                        ) : voteOpen ? (
+                                            <>
+                                                <h4 className="text-2xl font-bold text-white mb-1">Voting is open</h4>
+                                                <p className="text-gray-400 text-sm">Nominated by jury · one ballot per person · closes 19 Dec 23:59 PKT</p>
+                                            </>
+                                        ) : premiereStarted ? (
+                                            <>
+                                                <h4 className="text-2xl font-bold text-white mb-1">Broadcast in progress</h4>
+                                                <p className="text-gray-400 text-sm">Vote button appears when the reveal premiere ends ({pktLabel(VOTE_OPENS_AT_MS)}).</p>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <h4 className="text-2xl font-bold text-white mb-1">Vote unlocks after the premiere</h4>
+                                                <p className="text-gray-400 text-sm">Watch the reveal at {pktLabel(PREMIERE_AT_MS)}. Ballot opens when it finishes.</p>
+                                            </>
+                                        )}
+                                    </div>
+                                    {voteOpen ? (
+                                        <a
+                                            href={VOTE_URL}
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-[#C0A050] text-black font-bold uppercase tracking-widest hover:bg-[#d4b56a] transition shadow-[0_0_24px_rgba(192,160,80,0.35)] no-underline"
+                                        >
+                                            Cast your ballot <i className="fa-solid fa-arrow-right"></i>
+                                        </a>
                                     ) : (
-                                        <>
-                                            <h4 className="text-2xl font-bold text-white mb-1">Vote unlocks after the premiere</h4>
-                                            <p className="text-gray-400 text-sm">Watch the reveal at {pktLabel(PREMIERE_AT_MS)}. Ballot opens when it finishes.</p>
-                                        </>
+                                        <button
+                                            type="button"
+                                            disabled
+                                            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-white/10 text-white/40 font-bold uppercase tracking-widest cursor-not-allowed border border-white/10"
+                                        >
+                                            {voteClosed ? "Voting closed" : "Vote opens after reveal"}
+                                        </button>
                                     )}
                                 </div>
-                                {voteOpen ? (
-                                    <a
-                                        href={VOTE_URL}
-                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-[#C0A050] text-black font-bold uppercase tracking-widest hover:bg-[#d4b56a] transition shadow-[0_0_24px_rgba(192,160,80,0.35)] no-underline"
-                                    >
-                                        Cast your ballot <i className="fa-solid fa-arrow-right"></i>
-                                    </a>
-                                ) : (
-                                    <button
-                                        type="button"
-                                        disabled
-                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-white/10 text-white/40 font-bold uppercase tracking-widest cursor-not-allowed border border-white/10"
-                                    >
-                                        {voteClosed ? "Voting closed" : "Vote opens after reveal"}
-                                    </button>
-                                )}
-                            </div>
+                            )}
                         </section>
 
-                        {/* KEY DATES TIMELINE */}
-                        <section className="pt-10">
-                            <div className="flex items-center justify-between mb-8 px-1">
-                                <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-yellow-500 pl-3">Key Dates</h3>
-                                <span className="text-xs text-yellow-500 font-bold uppercase tracking-widest">2026 Awards</span>
-                            </div>
-
-                            <div className="grid grid-cols-2 md:grid-cols-7 gap-0 relative">
-                                {timelineDates.map((item, index) => (
-                                    <div key={index} className="relative group p-4 border-l border-white/10 md:border-l-0 md:border-t hover:bg-white/5 transition-colors">
-                                        {/* BAFTA Style Dot */}
-                                        <div className={`hidden md:block absolute -top-1.5 left-0 w-3 h-3 rounded-full border-2 border-black z-20 ${item.status === 'Past' || item.status === 'Done' ? 'bg-gray-500' : item.status === 'Current' ? 'bg-yellow-500 shadow-[0_0_10px_#eab308]' : 'bg-white/20'}`}></div>
-                                        
-                                        <div className="space-y-1">
-                                            <span className={`text-2xl font-bold tracking-tighter ${item.status === 'Current' ? 'text-yellow-500' : 'text-white/40'}`}>
-                                                {item.date}
-                                            </span>
-                                            <h4 className={`text-sm font-semibold uppercase tracking-widest leading-tight ${item.status === 'Past' || item.status === 'Done' ? 'text-white/30' : 'text-white'}`}>
-                                                {item.event}
-                                            </h4>
-                                            {item.status === 'Current' && (
-                                                <div className="inline-block mt-2 px-2 py-0.5 text-[10px] bg-yellow-500/20 text-yellow-500 border border-yellow-500/30 font-bold uppercase tracking-widest animate-pulse">
-                                                    Live Now
+                        {showResults && (
+                            <section className="space-y-4">
+                                <div className="flex items-center justify-between mb-2 px-1">
+                                    <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-white/40 pl-3">Winners</h3>
+                                </div>
+                                <div className="space-y-3">
+                                    {winners.map((item) => {
+                                        const winner = games[item.game];
+                                        const expanded = !!openNominees[item.award];
+                                        return (
+                                            <article key={item.award} className="winner-card">
+                                                <div className={`winner-card-bg ${item.game === "Retro Dodge Rumble" ? "is-dim" : ""}`} style={{ backgroundImage: `url("${winner.bg || winner.art}")` }}></div>
+                                                <div className="winner-card-body">
+                                                    <div className="winner-top">
+                                                        <div className="winner-copy">
+                                                            <h4 className="text-2xl md:text-3xl font-bold leading-tight">{item.award}</h4>
+                                                            <p className="text-sm text-white/80 leading-snug max-w-xl">{item.blurb}</p>
+                                                            <p className="text-base font-semibold text-white mt-1">{item.game}</p>
+                                                            <p className="text-xs uppercase tracking-widest text-white/55">{winner.studio}</p>
+                                                            {item.award !== "Cultural Spotlight" && (
+                                                                <button
+                                                                    type="button"
+                                                                    className="nominees-toggle self-start"
+                                                                    onClick={() => setOpenNominees((prev) => ({ ...prev, [item.award]: !prev[item.award] }))}
+                                                                >
+                                                                    {expanded ? "Hide Nominees" : "Show Nominees"}
+                                                                </button>
+                                                            )}
+                                                        </div>
+                                                        <a
+                                                            className="winner-art"
+                                                            href={winner.store}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                        >
+                                                            <img src={winner.art} alt={item.game} />
+                                                            <span className="winner-badge">{item.badge || "WINNER"}</span>
+                                                        </a>
+                                                    </div>
+                                                    {item.award !== "Cultural Spotlight" && (
+                                                    <div className={`nominees-wrap ${expanded ? "is-open" : ""}`}>
+                                                        <div className="nominees-block">
+                                                            <div className="nominees-label">The Nominees:</div>
+                                                            <div className="nominees-row">
+                                                                {item.nominees.map((name) => {
+                                                                    const nominee = games[name];
+                                                                    return (
+                                                                        <a
+                                                                            key={name}
+                                                                            href={nominee.store}
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                            className={`nominee-capsule ${name === item.game ? "is-winner" : ""}`}
+                                                                            title={`${name} by ${nominee.studio}`}
+                                                                        >
+                                                                            <img src={nominee.art} alt={name} />
+                                                                        </a>
+                                                                    );
+                                                                })}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    )}
                                                 </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </section>
-                        <section className="justify-center center mb-8">
-                            <h2 className="text-center text-2xl md:text-4xl font-bold mb-2">
-                                24 DECEMBER
-                            </h2>
-                            <h2 className="text-center text-xl md:text-2xl font-bold mb-2">
-                                The Awards Ceremony
-                            </h2>
-                            <p className="text-center text-gray-400 text-sm md:text-base tracking-wider uppercase">
-                                YouTube Premiere · 21:00 PKT · Doors 20:55
-                            </p>
-                        </section>
+                                            </article>
+                                        );
+                                    })}
+                                </div>
 
-                        {/* Jury section */}
-                        {/*
-                        <section>
-                            <div className="flex items-end justify-between mb-4 px-1 mt-32">
-                                <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-red-500 pl-3">Award Jury</h3>
-                            </div>
-                            
-                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-4">
-                                {jury.map((juryMember) => (
-                                    <div key={juryMember.id} className="glass-panel p-4 rounded-lg text-center transition-all duration-300" style={{ width: "700px", height: "500px" }}>
-                                        <img src={juryMember.pic} alt={juryMember.title} className="mt-12 rounded-full mx-auto mb-4 border-2 border-white/20 object-cover" style={{ width: "300px", height: "300px" }}/>
-                                        <h4 className="font-bold text-2xl">{juryMember.title}</h4>
-                                        <p className="text-lg text-gray-300">{juryMember.desc}</p>
+                                <a
+                                    href={RESULTS_URL}
+                                    className="flex items-center justify-between gap-4 w-full px-5 py-4 rounded-lg border border-white/15 bg-white/[0.03] text-white no-underline hover:bg-white/[0.06]"
+                                >
+                                    <span className="font-semibold tracking-wide">Public vote results</span>
+                                    <span className="text-sm text-white/60">View breakdown</span>
+                                </a>
+                            </section>
+                        )}
+
+                        {!showResults && (
+                            <>
+                                <section className="pt-10">
+                                    <div className="flex items-center justify-between mb-8 px-1">
+                                        <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-yellow-500 pl-3">Key Dates</h3>
+                                        <span className="text-xs text-yellow-500 font-bold uppercase tracking-widest">2026 Awards</span>
                                     </div>
-                                ))}
-                            </div>
-                        </section>
-                    */}
+                                    <div className="grid grid-cols-2 md:grid-cols-6 gap-0 relative">
+                                        {timelineDates.map((item, index) => (
+                                            <div key={index} className="relative group p-4 border-l border-white/10 md:border-l-0 md:border-t hover:bg-white/5 transition-colors">
+                                                <div className={`hidden md:block absolute -top-1.5 left-0 w-3 h-3 rounded-full border-2 border-black z-20 ${item.status === 'Past' || item.status === 'Done' ? 'bg-gray-500' : item.status === 'Current' ? 'bg-yellow-500 shadow-[0_0_10px_#eab308]' : 'bg-white/20'}`}></div>
+                                                <div className="space-y-1">
+                                                    <span className={`text-2xl font-bold tracking-tighter ${item.status === 'Current' ? 'text-yellow-500' : 'text-white/40'}`}>
+                                                        {item.date}
+                                                    </span>
+                                                    <h4 className={`text-sm font-semibold uppercase tracking-widest leading-tight ${item.status === 'Past' || item.status === 'Done' ? 'text-white/30' : 'text-white'}`}>
+                                                        {item.event}
+                                                    </h4>
+                                                    {item.status === 'Current' && (
+                                                        <div className="inline-block mt-2 px-2 py-0.5 text-[10px] bg-yellow-500/20 text-yellow-500 border border-yellow-500/30 font-bold uppercase tracking-widest animate-pulse">
+                                                            Live Now
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+                                <section className="justify-center center mb-8">
+                                    <h2 className="text-center text-2xl md:text-4xl font-bold mb-2">24 DECEMBER</h2>
+                                    <h2 className="text-center text-xl md:text-2xl font-bold mb-2">The Awards Ceremony</h2>
+                                    <p className="text-center text-gray-400 text-sm md:text-base tracking-wider uppercase">
+                                        YouTube Premiere · 21:00 PKT · Doors 20:55
+                                    </p>
+                                </section>
+                            </>
+                        )}
 
                         <section>
-                            <div className="flex items-end justify-between mb-4 px-1 mt-32">
+                            <div className={`flex items-end justify-between mb-4 px-1 ${showResults ? "mt-8" : "mt-32"}`}>
                                 <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-red-500 pl-3">Awards Jury</h3>
                             </div>
-                            
-                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
-                                {jury.map((juryMember) => (
-                                    <div key={juryMember.id} className="glass-panel p-4 rounded-lg text-center transition-all duration-300">
-                                        <img src={juryMember.pic} alt={juryMember.title} className="w-48 h-48 rounded-full mx-auto mb-4 border-2 border-white/20 object-cover" />
-                                        <h4 className="font-bold text-xl">{juryMember.title}</h4>
-                                        <p className="text-md text-gray-300">{juryMember.desc}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </section>
-
-                        {/* Categories section */}
-                        <section>
-                            <div className="flex items-end justify-between mb-4 px-1 mt-32">
-                                <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-green-500 pl-3">Award Categories</h3>
-                            </div>
-                            
-                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
-                                {categories.map((category) => (
-                                    <div key={category.id} className="glass-panel p-4 rounded-lg flex items-center gap-4 transition-all duration-300">
-                                        <i className={`${category.icon} text-2xl text-green-400`}></i>
-                                        <span className="font-semibold">{category.title}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </section>
-                        {/* Longlist CTA */}
-                        <section>
-                            <div className="flex items-end justify-between mb-4 px-1 mt-32">
-                                <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-orange-500 pl-3">The Longlist</h3>
-                                <span className="text-xs text-gray-500 uppercase tracking-widest hidden md:block">Now Announced</span>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 gap-4 max-w-2xl">
-                                {communityLinks.map((link) => (
-                                    <a 
-                                        key={link.id}
-                                        href={link.url}
-                                        className="group relative h-64 glass-panel rounded-xl overflow-hidden flex flex-col justify-end p-4 transition-all duration-300 no-underline"
-                                    >
-                                        {/* Background Image with Overlay */}
-                                        <div className="absolute inset-0 z-0">
-                                            <img src={link.bgImage} alt="" className="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition duration-500 group-hover:scale-110" />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+                            {showResults ? (
+                                <div className="flex flex-nowrap items-start justify-between gap-2 md:gap-4 overflow-x-auto pb-2">
+                                    {jury.map((juryMember) => (
+                                        <div key={juryMember.id} className="flex-1 min-w-[88px] text-center">
+                                            <img src={juryMember.pic} alt={juryMember.title} className="w-14 h-14 md:w-16 md:h-16 rounded-full mx-auto mb-2 border border-white/20 object-cover" />
+                                            <h4 className="font-bold text-xs md:text-sm leading-tight">{juryMember.title}</h4>
                                         </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
+                                    {jury.map((juryMember) => (
+                                        <div key={juryMember.id} className="glass-panel p-4 rounded-lg text-center transition-all duration-300">
+                                            <img src={juryMember.pic} alt={juryMember.title} className="w-48 h-48 rounded-full mx-auto mb-4 border-2 border-white/20 object-cover" />
+                                            <h4 className="font-bold text-xl">{juryMember.title}</h4>
+                                            <p className="text-md text-gray-300">{juryMember.desc}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </section>
 
-                                        {/* Content */}
-                                        <div className="relative z-10 translate-y-2 group-hover:translate-y-0 transition duration-300">
-                                            <div className={`text-4xl mb-2 ${link.color} drop-shadow-lg transform origin-left group-hover:scale-110 transition`}>
-                                                <i className={link.icon}></i>
+                        {!showResults && (
+                            <>
+                                <section>
+                                    <div className="flex items-end justify-between mb-4 px-1 mt-32">
+                                        <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-green-500 pl-3">Award Categories</h3>
+                                    </div>
+                                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
+                                        {categories.map((category) => (
+                                            <div key={category.id} className="glass-panel p-4 rounded-lg flex items-center gap-4 transition-all duration-300">
+                                                <i className={`${category.icon} text-2xl text-green-400`}></i>
+                                                <span className="font-semibold">{category.title}</span>
                                             </div>
-                                            <h4 className="text-xl font-bold leading-none mb-1 text-white group-hover:text-green-400 transition">{link.title}</h4>
-                                            <p className="text-xs text-gray-400 font-medium tracking-wider uppercase">{link.subtitle}</p>
-                                        </div>
+                                        ))}
+                                    </div>
+                                </section>
+                                <section>
+                                    <div className="flex items-end justify-between mb-4 px-1 mt-32">
+                                        <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-orange-500 pl-3">The Longlist</h3>
+                                        <span className="text-xs text-gray-500 uppercase tracking-widest hidden md:block">Now Announced</span>
+                                    </div>
+                                    <div className="grid grid-cols-1 gap-4 max-w-2xl">
+                                        {communityLinks.map((link) => (
+                                            <a
+                                                key={link.id}
+                                                href={link.url}
+                                                className="group relative h-64 glass-panel rounded-xl overflow-hidden flex flex-col justify-end p-4 transition-all duration-300 no-underline"
+                                            >
+                                                <div className="absolute inset-0 z-0">
+                                                    <img src={link.bgImage} alt="" className="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition duration-500 group-hover:scale-110" />
+                                                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+                                                </div>
+                                                <div className="relative z-10 translate-y-2 group-hover:translate-y-0 transition duration-300">
+                                                    <div className={`text-4xl mb-2 ${link.color} drop-shadow-lg transform origin-left group-hover:scale-110 transition`}>
+                                                        <i className={link.icon}></i>
+                                                    </div>
+                                                    <h4 className="text-xl font-bold leading-none mb-1 text-white group-hover:text-green-400 transition">{link.title}</h4>
+                                                    <p className="text-xs text-gray-400 font-medium tracking-wider uppercase">{link.subtitle}</p>
+                                                </div>
+                                                <div className="absolute inset-0 border-2 border-transparent group-hover:border-green-500/50 rounded-xl transition duration-300"></div>
+                                            </a>
+                                        ))}
+                                    </div>
+                                </section>
+                            </>
+                        )}
 
-                                        {/* Focus Border Effect */}
-                                        <div className="absolute inset-0 border-2 border-transparent group-hover:border-green-500/50 rounded-xl transition duration-300"></div>
-                                    </a>
-                                ))}
-                            </div>
-                        </section>
-
-                        {/* FAQ SECTION */}
                         <section className="pt-10">
-                            <div className="flex items-center justify-between mb-8 px-1">
-                                <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-cyan-500 pl-3">FAQ</h3>
-                                <div className="h-px flex-grow mx-6 bg-cyan-500/20 hidden md:block"></div>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {faqs.map((faq, index) => (
-                                    <div key={index} className="glass-panel p-6 rounded-xl group transition-all duration-300">
-                                        <div className="flex items-start gap-4">
-                                            <span className="text-cyan-500 font-bold text-lg">Q.</span>
-                                            <div>
-                                                <h4 className="text-lg font-bold text-white group-hover:text-cyan-400 transition mb-2">
-                                                    {faq.q}
-                                                </h4>
-                                                <p className="text-gray-400 text-sm leading-relaxed">
-                                                    {faq.a}
-                                                </p>
+                            {showResults ? (
+                                <div className="glass-panel glass-panel-static rounded-xl overflow-hidden">
+                                    <button
+                                        type="button"
+                                        onClick={() => setFaqOpen((open) => !open)}
+                                        className="w-full flex items-center justify-between px-6 py-5 text-left"
+                                    >
+                                        <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-white/40 pl-3">FAQ</h3>
+                                        <i className={`fa-solid ${faqOpen ? "fa-chevron-up" : "fa-chevron-down"} text-white/60`}></i>
+                                    </button>
+                                    {faqOpen && (
+                                        <div className="px-6 pb-6 space-y-4">
+                                            {resultsFaqs.map((faq, index) => (
+                                                <div key={index} className="border-t border-white/10 pt-4">
+                                                    <h4 className="text-lg font-bold text-white mb-2">{faq.q}</h4>
+                                                    <p className="text-gray-400 text-sm leading-relaxed">{faq.a}</p>
+                                                </div>
+                                            ))}
+                                            <div className="border-t border-white/10 pt-4">
+                                                <h4 className="text-lg font-bold text-white mb-3">2026 dates</h4>
+                                                <ul className="space-y-1 text-sm text-gray-400">
+                                                    {simpleTimeline.map((line) => (
+                                                        <li key={line}>{line}</li>
+                                                    ))}
+                                                </ul>
                                             </div>
                                         </div>
+                                    )}
+                                </div>
+                            ) : (
+                                <>
+                                    <div className="flex items-center justify-between mb-8 px-1">
+                                        <h3 className="text-xl font-bold tracking-widest uppercase border-l-4 border-cyan-500 pl-3">FAQ</h3>
+                                        <div className="h-px flex-grow mx-6 bg-cyan-500/20 hidden md:block"></div>
                                     </div>
-                                ))}
-                            </div>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        {faqs.map((faq, index) => (
+                                            <div key={index} className="glass-panel p-6 rounded-xl group transition-all duration-300">
+                                                <div className="flex items-start gap-4">
+                                                    <span className="text-cyan-500 font-bold text-lg">Q.</span>
+                                                    <div>
+                                                        <h4 className="text-lg font-bold text-white group-hover:text-cyan-400 transition mb-2">{faq.q}</h4>
+                                                        <p className="text-gray-400 text-sm leading-relaxed">{faq.a}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </>
+                            )}
                         </section>
-                        
-                        {/* Footer / Status Bar */}
+
                         <footer className="mt-12 py-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
                             <div className="flex gap-6 mb-4 md:mb-0">
                                 <a href="#" className="hover:text-white transition">Privacy</a>
@@ -527,7 +843,6 @@
                                 &copy; 2026 Pak Game Dev Community.
                             </div>
                         </footer>
-
                     </main>
                 </div>
             );
